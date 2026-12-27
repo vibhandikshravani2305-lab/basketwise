@@ -66,9 +66,25 @@ When Tesseract is not installed, BasketWise AI clearly discloses it rather than 
 
 ---
 
+## Deploy on Render
+
+This repository includes `render.yaml`, `.python-version` (`3.12`), `Procfile`, and `.streamlit/config.toml` preconfigured for Render:
+
+- **Option A — Blueprint (Recommended):** On Render, click **New → Blueprint**, select `vibhandikshravani2305-lab/basketwise`, and click **Apply**.
+- **Option B — Existing Web Service:** Use these exact settings in **Settings**:
+  - **Runtime:** `Python 3` (auto-reads `.python-version` = `3.12`)
+  - **Build Command:** `pip install --upgrade pip && pip install --prefer-binary -r requirements.txt`
+  - **Start Command:** `streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true`
+  - **Health Check Path:** `/_stcore/health`
+
+> Note: Render's free tier has an ephemeral filesystem, so user-added receipts reset after a service redeploy/restart (demo seed data automatically regenerates on startup).
+
+---
+
 ## Running Tests
 
 ```bash
+pip install -r requirements-dev.txt
 pytest -v
 ```
 
